@@ -1,0 +1,93 @@
+* {
+  font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  font-weight: 700;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.font-heavy {
+  font-weight: 900 !important;
+}
+
+body {
+  background-color: #0b0d14;
+  color: #f8fafc;
+}
+
+.gold-glow {
+  text-shadow: 0 0 10px rgba(251, 191, 36, 0.8), 0 0 20px rgba(245, 158, 11, 0.4);
+}
+
+.night-market-border {
+  border: 3px solid #f59e0b;
+  box-shadow: 0 0 16px rgba(245, 158, 11, 0.35), inset 0 0 16px rgba(245, 158, 11, 0.2);
+}
+
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.transform-style-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* 水池動態水波 */
+.water-pond {
+  background: radial-gradient(circle at 50% 50%, #0369a1 0%, #075985 50%, #082f49 100%);
+  box-shadow: inset 0 0 35px rgba(0, 0, 0, 0.6), 0 10px 25px rgba(2, 132, 199, 0.3);
+}
+
+.poi-cursor,
+.poi-cursor * {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Ccircle cx='20' cy='20' r='14' fill='rgba(255,255,255,0.45)' stroke='%23ef4444' stroke-width='3'/%3E%3Cline x1='29' y1='29' x2='42' y2='42' stroke='%23b45309' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") 20 20, pointer !important;
+}
+
+/* 水滴粒子噴濺 */
+@keyframes waterSplash {
+  0% { transform: translate(0, 0) scale(1); opacity: 1; }
+  100% { transform: translate(var(--tx, 0px), var(--ty, -20px)) scale(0.2); opacity: 0; }
+}
+
+.splash-drop {
+  animation: waterSplash 0.5s ease-out forwards;
+}
+
+/* Q版可愛金魚尾巴與魚鰭柔和擺動動畫 */
+@keyframes cuteTailWiggle {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(14deg); }
+}
+
+@keyframes cuteFinWave {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  50% { transform: scale(1.1) rotate(12deg); }
+}
+
+.cute-tail-wiggle {
+  transform-origin: 38px 36px;
+  animation: cuteTailWiggle 0.8s ease-in-out infinite;
+}
+
+.cute-fin-wave {
+  transform-origin: 65px 44px;
+  animation: cuteFinWave 1s ease-in-out infinite;
+}
+
+/* 答錯搖晃提示 */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+
+.animate-shake {
+  animation: shake 0.35s ease-in-out;
+}

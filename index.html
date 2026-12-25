@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>夜市成語大冒險 - 每日闖關學成語</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: 統一特粗黑體 Noto Sans TC 900/700 -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+  <!-- 全站共用樣式 -->
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+  <!-- 頂部導航列 -->
+  <header class="bg-slate-900/95 backdrop-blur border-b border-amber-500/30 px-4 py-3 sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto flex items-center justify-between">
+      <div id="brandLogo" class="flex items-center space-x-3 cursor-pointer">
+        <span class="text-3xl">🏮</span>
+        <div>
+          <h1 class="text-2xl font-heavy text-amber-400 gold-glow tracking-wider">夜市成語大冒險</h1>
+          <p class="text-xs text-amber-200/70">每日精選 5 則成語 ‧ 趣味夜市闖關學語文</p>
+        </div>
+      </div>
+
+      <!-- 右側使用者狀態 -->
+      <div class="flex items-center space-x-3">
+        <div id="userBadge" class="hidden items-center space-x-2 bg-slate-800 border border-amber-500/40 rounded-full px-3 py-1 text-sm">
+          <span class="text-amber-400">👤</span>
+          <span id="userNameTxt" class="text-slate-200 font-heavy">學生</span>
+          <span class="text-xs bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded-full" id="userMasteredCount">已掌握 0 則</span>
+          <button id="btnOpenBadges" class="text-xs bg-gradient-to-r from-amber-500 to-rose-500 text-slate-950 font-heavy px-2.5 py-0.5 rounded-full hover:brightness-110 shadow flex items-center gap-1">
+            <span>🏅</span>
+            <span id="userBadgeCountTxt">0/30</span>
+          </button>
+          <button id="btnLogout" class="text-xs text-rose-400 hover:text-rose-300 ml-1">登出</button>
+        </div>
+        <button id="btnGoHome" class="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 rounded-lg px-3 py-1.5 text-sm flex items-center gap-1 font-heavy">
+          🏠 首頁
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主要內容區 -->
+  <main class="max-w-5xl mx-auto w-full px-4 py-6 flex-grow flex flex-col justify-center">
+
+    <!-- 動態關卡導航列（由 app.js 依 stages-config.js 自動產生） -->
+    <div id="stageNavbar" class="hidden mb-6 grid grid-cols-3 sm:grid-cols-6 gap-2 text-center text-xs sm:text-sm font-heavy"></div>
+
+    <!-- ==================== 0. 首頁歡迎畫面 ==================== -->
+    <div id="viewWelcome" class="space-y-8 py-4">
+      <div class="h-5 w-full bg-repeat-x rounded-t-xl" style="background-image: repeating-linear-gradient(90deg, #dc2626 0, #dc2626 30px, #ffffff 30px, #ffffff 60px);"></div>
+      
+      <div class="night-market-border bg-slate-900/90 rounded-b-2xl p-6 sm:p-10 text-center space-y-6">
+        <div class="inline-block bg-amber-500/20 text-amber-300 border border-amber-500/40 px-4 py-1.5 rounded-full text-sm font-heavy">
+          🏮 歡迎光臨夜市成語學習樂園！
+        </div>
+        <h2 class="text-4xl sm:text-5xl font-heavy text-amber-400 gold-glow">每日闖關學成語</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl mx-auto pt-4">
+          <!-- 訪客直接玩 -->
+          <div class="bg-slate-800/80 border border-slate-700 hover:border-amber-500/50 rounded-xl p-6 text-left flex flex-col justify-between">
+            <div>
+              <div class="text-xl sm:text-2xl mb-2 font-heavy text-amber-300">🎮 不登入直接玩（今日成語）</div>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-6 font-normal">
+                精準鎖定<strong>今天試算表的 5 則成語</strong>與<strong>當天精選成語故事及動畫影片</strong>，直接依序進行字卡、故事、影音、射氣球、撈金魚與句子測驗。
+              </p>
+            </div>
+            <button id="btnGuestStart" class="w-full py-3 bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-white font-heavy rounded-lg shadow-lg">
+              🚀 免登入立即開始今日成語 ➔
+            </button>
+          </div>
+
+          <!-- 學生帳號登入/註冊 -->
+          <div class="bg-slate-800/80 border border-amber-500/40 rounded-xl p-6 text-left flex flex-col justify-between">
+            <div>
+              <div class="text-xl sm:text-2xl mb-2 font-heavy text-amber-300">🎒 學生帳號專屬進度</div>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-6 font-normal">
+                雲端記錄已掌握成語！今日登入優先學習今日成語；完成後可自由加碼學習未學成語，並收集 30 種榮譽獎章！
+              </p>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <button id="btnOpenRegister" class="py-3 bg-gradient-to-r from-amber-500 to-rose-500 hover:from-amber-400 hover:to-rose-400 text-slate-950 font-heavy rounded-lg shadow-lg text-sm">
+                ✨ 第一次註冊
+              </button>
+              <button id="btnOpenLogin" class="py-3 bg-slate-700 hover:bg-slate-600 text-amber-300 font-heavy rounded-lg border border-amber-500/30 text-sm">
+                🔑 登入帳號
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="dbStatusTxt" class="text-xs text-slate-400 pt-2 flex items-center justify-center gap-2">
+          <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span id="dbTodayBadge">雲端題庫連線中...</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 動態關卡舞台區（所有學習與遊戲都掛載在這裡） ==================== -->
+    <div id="stageContainer" class="hidden"></div>
+
+    <!-- ==================== 結算成就畫面 ==================== -->
+    <div id="viewResult" class="hidden space-y-6 text-center py-4">
+      <div class="night-market-border bg-slate-900/90 rounded-2xl p-8 sm:p-12 space-y-6 max-w-2xl mx-auto">
+        <div class="text-6xl animate-bounce">🏆</div>
+        <h2 class="text-3xl sm:text-4xl font-heavy text-amber-400 gold-glow">今日夜市闖關大功告成！</h2>
+        <p class="text-slate-300 text-sm font-normal">已完成所有成語學習與夜市闖關挑戰！</p>
+        
+        <div class="w-36 h-36 rounded-full border-4 border-amber-500 flex flex-col items-center justify-center mx-auto bg-amber-500/10 shadow-lg">
+          <span id="resultScoreTxt" class="text-5xl font-heavy text-amber-400">100</span>
+          <span class="text-xs text-slate-300 font-heavy mt-1">測驗總分</span>
+        </div>
+
+        <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-5 text-left">
+          <div class="text-xs text-amber-400 font-heavy mb-1">【導師闖關評語】</div>
+          <div id="resultFeedbackTxt" class="text-slate-200 text-base leading-relaxed tracking-wide font-normal">
+            太棒了！成語運用自如！
+          </div>
+        </div>
+
+        <div id="extraChallengeBox" class="hidden bg-amber-500/10 border border-amber-500/30 rounded-xl p-5 text-left space-y-2">
+          <div class="flex items-center gap-2 text-amber-300 font-heavy text-base">
+            <span>🌟</span>
+            <span>今日成語任務已順利達標！</span>
+          </div>
+          <p id="unlearnedCountTxt" class="text-xs text-slate-300 font-normal leading-relaxed"></p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
+          <button id="btnResultGoHome" class="w-full sm:w-auto px-6 py-3 bg-slate-800 hover:bg-slate-700 text-slate-200 font-heavy rounded-xl border border-slate-600 transition">
+            🏠 今日任務達標，回到首頁
+          </button>
+          <button id="btnContinueChallenge" class="w-full sm:w-auto px-8 py-3 bg-gradient-to-r from-amber-500 to-rose-500 hover:from-amber-400 hover:to-rose-400 text-slate-950 font-heavy rounded-xl shadow-lg transition">
+            🔥 繼續挑戰：抽 5 個沒學過的成語與新故事 ➔
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ==================== 彈窗 1：會員註冊/登入 ==================== -->
+  <div id="authModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-slate-900 border-2 border-amber-500/60 rounded-2xl p-6 sm:p-8 max-w-md w-full relative shadow-2xl">
+      <button id="btnCloseAuthModal" class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl">✕</button>
+      
+      <h3 id="authModalTitle" class="text-2xl font-heavy text-amber-400 mb-2">學生註冊</h3>
+      <p class="text-xs text-slate-300 mb-6 font-normal">透過 Firebase 雲端同步學習進度，換裝置也不怕遺失！</p>
+
+      <form id="authForm" class="space-y-4 text-left">
+        <div id="authNameField">
+          <label class="block text-xs text-amber-300 font-heavy mb-1">學生真實姓名或暱稱：</label>
+          <input type="text" id="authNameInput" required placeholder="例如：小明" class="w-full px-4 py-2.5 bg-slate-800 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-amber-400 text-sm">
+        </div>
+
+        <div>
+          <label class="block text-xs text-amber-300 font-heavy mb-1">Gmail / 電子郵件信箱：</label>
+          <input type="email" id="authEmailInput" required placeholder="student@example.com" class="w-full px-4 py-2.5 bg-slate-800 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-amber-400 text-sm">
+        </div>
+
+        <div>
+          <label class="block text-xs text-amber-300 font-heavy mb-1">設定密碼（6碼以上）：</label>
+          <input type="password" id="authPasswordInput" required minlength="6" placeholder="請輸入至少 6 位數密碼" class="w-full px-4 py-2.5 bg-slate-800 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-amber-400 text-sm">
+        </div>
+
+        <div id="authErrorMsg" class="hidden text-xs text-rose-400 bg-rose-500/10 p-2.5 rounded-lg border border-rose-500/20"></div>
+
+        <button type="submit" id="authSubmitBtn" class="w-full py-3 bg-gradient-to-r from-amber-500 to-rose-500 hover:from-amber-400 hover:to-rose-400 text-slate-950 font-heavy rounded-lg shadow-lg text-sm mt-4">
+          確定送出
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== 彈窗 2：當日已挑戰過詢問 ==================== -->
+  <div id="revisitPromptModal" class="fixed inset-0 bg-black/85 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="night-market-border bg-slate-900 rounded-2xl p-6 sm:p-8 max-w-lg w-full relative shadow-2xl text-center space-y-5">
+      <div class="text-5xl animate-bounce">🏮</div>
+      <div>
+        <h3 class="text-2xl font-heavy text-amber-400 gold-glow">今日挑戰已達成！</h3>
+        <p class="text-sm sm:text-base text-slate-200 mt-2 leading-relaxed">
+          <span id="revisitStudentNameTxt" class="text-amber-300 font-heavy">同學</span> 你好！系統發現你今天已經完成過當日成語的學習囉！
+        </p>
+        <p class="text-xs sm:text-sm text-amber-200/80 mt-1.5">
+          請問你想繼續挑戰 5 個全新的成語，還是再溫習一次今天的題目呢？
+        </p>
+      </div>
+
+      <div class="space-y-3 pt-2">
+        <button id="btnRevisitNew" class="w-full py-3.5 bg-gradient-to-r from-amber-500 to-rose-500 hover:from-amber-400 hover:to-rose-400 text-slate-950 font-heavy rounded-xl shadow-lg transition flex items-center justify-center gap-2 text-sm sm:text-base">
+          🔥 我要學習全新成語 ➔
+        </button>
+        <button id="btnRevisitReview" class="w-full py-3 bg-slate-800 hover:bg-slate-700 text-slate-300 font-heavy rounded-xl border border-slate-600 transition text-sm">
+          📖 溫故知新，再練一次今天的成語
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 彈窗 3：30種成就徽章牆 ==================== -->
+  <div id="badgesModal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-slate-900 border-2 border-amber-500/60 rounded-3xl max-w-4xl w-full max-h-[90vh] flex flex-col relative shadow-2xl overflow-hidden">
+      <div class="p-5 sm:p-6 border-b border-slate-800 flex items-center justify-between bg-slate-950/80">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-amber-500 to-rose-500 flex items-center justify-center text-2xl shadow-lg shrink-0">🏅</div>
+          <div>
+            <h3 class="text-xl sm:text-2xl font-heavy text-amber-400 gold-glow flex items-center gap-2 flex-wrap">
+              <span>學生學習歷程與 30 種榮譽徽章</span>
+              <span id="badgeProgressCountBadge" class="text-xs bg-amber-500/20 text-amber-300 border border-amber-500/40 px-2.5 py-0.5 rounded-full font-heavy">已解鎖 0 / 30</span>
+            </h3>
+            <p class="text-xs text-slate-400 mt-0.5">查看全部 30 種徽章達成條件，堅持挑戰全收集！</p>
+          </div>
+        </div>
+        <button id="btnCloseBadgesModal" class="w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center text-lg transition shrink-0">✕</button>
+      </div>
+
+      <div class="px-6 py-4 bg-slate-950/40 border-b border-slate-800/80 grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="bg-slate-800/60 border border-slate-700/60 rounded-2xl p-3.5 flex items-center gap-4">
+          <div class="relative w-14 h-14 flex items-center justify-center shrink-0">
+            <svg class="w-14 h-14 -rotate-90" viewBox="0 0 36 36">
+              <path class="text-slate-700" stroke-width="3.5" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+              <path id="weeklyDaysRing" class="text-rose-500" stroke-dasharray="0, 100" stroke-linecap="round" stroke-width="3.5" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+            </svg>
+            <span class="absolute text-sm font-heavy text-rose-400">🔥</span>
+          </div>
+          <div>
+            <div class="text-xs text-slate-400 font-heavy">本週學習毅力環（目標 5 天）</div>
+            <div class="text-base font-heavy text-rose-400 mt-0.5"><span id="weeklyDaysTxt">0</span> / 5 天</div>
+            <div class="text-[11px] text-slate-400 font-normal">達成即可解鎖「每週勤奮達人」獎牌</div>
+          </div>
+        </div>
+
+        <div class="bg-slate-800/60 border border-slate-700/60 rounded-2xl p-3.5 flex items-center gap-4">
+          <div class="relative w-14 h-14 flex items-center justify-center shrink-0">
+            <svg class="w-14 h-14 -rotate-90" viewBox="0 0 36 36">
+              <path class="text-slate-700" stroke-width="3.5" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+              <path id="weeklyPerfectRing" class="text-amber-400" stroke-dasharray="0, 100" stroke-linecap="round" stroke-width="3.5" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+            </svg>
+            <span class="absolute text-sm font-heavy text-amber-300">🎯</span>
+          </div>
+          <div>
+            <div class="text-xs text-slate-400 font-heavy">本週測驗精準環（目標 3 天滿分）</div>
+            <div class="text-base font-heavy text-amber-400 mt-0.5"><span id="weeklyPerfectTxt">0</span> / 3 天</div>
+            <div class="text-[11px] text-slate-400 font-normal">達成即可解鎖「每週神準達人」獎牌</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="badgesGrid" class="p-6 overflow-y-auto grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3.5 sm:gap-4 flex-grow"></div>
+    </div>
+  </div>
+
+  <footer class="py-4 border-t border-slate-800 text-center text-xs text-slate-400 font-normal">
+    夜市成語大冒險 ‧ Google Sheets 題庫同步 ‧ Firebase 永久進度追蹤
+  </footer>
+
+  <!-- 主程式模組入口 -->
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
